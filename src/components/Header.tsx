@@ -1,0 +1,55 @@
+import React from 'react';
+
+export function Header() {
+  return (
+    <header className="sticky top-0 z-40 bg-[#F7F1E7]/95 backdrop-blur-sm border-b border-[#35151C]/12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <a
+          href="#hero"
+          className="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#35151C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#35151C]"
+        >
+          Guia Clínico
+        </a>
+
+        <nav
+          aria-label="Navegação principal"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#292525]/80"
+        >
+          <a
+            href="#conteudo"
+            className="hover:text-[#35151C] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Feridas e guia
+          </a>
+          <a
+            href="#bonus"
+            className="hover:text-[#35151C] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Bônus
+          </a>
+          <a
+            href="#ofertas"
+            className="hover:text-[#35151C] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Planos
+          </a>
+          <a
+            href="#comparativo"
+            className="hover:text-[#35151C] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Comparativo
+          </a>
+        </nav>
+
+        <div className="flex items-center shrink-0">
+          <a
+            href="#ofertas"
+            className="inline-flex items-center justify-center px-4 py-2.5 text-xs sm:text-sm font-bold tracking-wide text-white bg-[#35151C] hover:bg-[#672A32] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+          >
+            Ver planos
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}

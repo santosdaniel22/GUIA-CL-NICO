@@ -1,6 +1,14 @@
 import React from 'react';
 import { Check, Minus } from 'lucide-react';
-import { COMPARISON_ROWS, PREMIUM_PRICE_DISPLAY } from '../config/product';
+import {
+  BASICO_OLD_PRICE_DISPLAY,
+  BASICO_PRICE_DISPLAY,
+  COMPARISON_ROWS,
+  COMPLETO_OLD_PRICE_DISPLAY,
+  COMPLETO_PRICE_DISPLAY,
+  PREMIUM_OLD_PRICE_DISPLAY,
+  PREMIUM_PRICE_DISPLAY,
+} from '../config/product';
 
 function CellIndicator({ included, label }: { included: boolean; label: string }) {
   if (included) {
@@ -48,24 +56,45 @@ export function ComparisonSection() {
                   <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#35151C]">
                     Básico
                   </span>
-                  <span className="block text-sm font-semibold text-[#672A32] mt-1 tabular-nums">
-                    R$ 14,90
+                  <span className="block text-[11px] text-[#524848]/70 line-through mt-1 tabular-nums">
+                    {BASICO_OLD_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-sm font-semibold text-[#672A32] tabular-nums">
+                    {BASICO_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-[11px] text-[#524848] mt-0.5 tabular-nums">
+                    276 recursos
                   </span>
                 </th>
                 <th scope="col" className="py-5 px-4 text-center w-36 bg-[#FBF8F3]">
                   <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#35151C]">
                     Completo
                   </span>
-                  <span className="block text-sm font-semibold text-[#672A32] mt-1 tabular-nums">
-                    R$ 23,90
+                  <span className="block text-[11px] text-[#524848]/70 line-through mt-1 tabular-nums">
+                    {COMPLETO_OLD_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-sm font-semibold text-[#672A32] tabular-nums">
+                    {COMPLETO_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-[11px] text-[#524848] mt-0.5 tabular-nums">
+                    423 recursos (+53%)
                   </span>
                 </th>
-                <th scope="col" className="py-5 px-4 text-center w-40 bg-[#35151C] text-[#F7F1E7]">
-                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#C5A36B]">
+                <th scope="col" className="py-5 px-4 text-center w-44 bg-[#35151C] text-[#F7F1E7]">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#C5A36B]">
+                    Melhor Oferta
+                  </span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] mt-0.5">
                     Premium
                   </span>
-                  <span className="block text-sm font-semibold text-[#FFFFFF] mt-1 tabular-nums">
+                  <span className="block text-[11px] text-[#F7F1E7]/60 line-through mt-1 tabular-nums">
+                    {PREMIUM_OLD_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-sm font-semibold text-[#FFFFFF] tabular-nums">
                     {PREMIUM_PRICE_DISPLAY}
+                  </span>
+                  <span className="block text-[11px] text-[#C5A36B] mt-0.5 tabular-nums">
+                    944 recursos (100%)
                   </span>
                 </th>
               </tr>

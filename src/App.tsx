@@ -10,11 +10,16 @@ import {
 } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
 import {
+  BASICO_OLD_PRICE_DISPLAY,
+  BASICO_PRICE_DISPLAY,
   BONUS_ITEMS,
   CHECKOUT_BASICO,
   CHECKOUT_COMPLETO,
   CHECKOUT_PREMIUM,
+  COMPLETO_OLD_PRICE_DISPLAY,
+  COMPLETO_PRICE_DISPLAY,
   INTERVENTION_ELEMENTS,
+  PREMIUM_OLD_PRICE_DISPLAY,
   PREMIUM_PRICE_DISPLAY,
   SUPPORT_CONTACT,
   WOUND_MODULES,
@@ -80,14 +85,14 @@ export default function App() {
                 {/* Headline + Subheadline (Mobile 1st, Desktop Left Top) */}
                 <div className="lg:col-start-1 lg:col-span-7 lg:row-start-1 space-y-4">
                   <p className="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#672A32]">
-                    Guia Clínico das 5 Feridas Emocionais
+                    Acesso imediato · +135 intervenções estruturadas
                   </p>
                   <h1 className="font-editorial text-[36px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.08] tracking-tight text-[#35151C] [text-wrap:balance]">
                     Conduza sessões mais profundas, seguras e estruturadas.
                   </h1>
                   <p className="text-base sm:text-lg leading-relaxed text-[#524848] max-w-2xl">
-                    Para psicólogos e terapeutas transformarem escuta em direção clara diante da
-                    rejeição, abandono, humilhação, traição e injustiça.
+                    Para psicólogos e terapeutas prepararem atendimentos em poucos minutos com 5
+                    jornadas claras para rejeição, abandono, humilhação, traição e injustiça.
                   </p>
                 </div>
 
@@ -127,9 +132,15 @@ export default function App() {
                       </a>
                     </div>
                     <p className="text-sm sm:text-base text-[#524848] tabular-nums">
-                      Acesso imediato · A partir de{' '}
-                      <strong className="font-semibold text-[#35151C]">R$ 14,90</strong> · Pagamento
-                      único
+                      Acesso imediato · De{' '}
+                      <span className="line-through text-[#524848]/75">
+                        {BASICO_OLD_PRICE_DISPLAY}
+                      </span>{' '}
+                      por{' '}
+                      <strong className="font-semibold text-[#35151C]">
+                        {BASICO_PRICE_DISPLAY}
+                      </strong>{' '}
+                      · Pagamento único e vitalício
                     </p>
                   </div>
                 </div>
@@ -161,6 +172,33 @@ export default function App() {
                   <p className="text-base sm:text-lg leading-relaxed text-[#524848]">
                     Com perguntas direcionadas e passos claros em mãos, fica mais fácil aprofundar
                     cada sessão sem depender de improviso.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-12 pt-10 border-t border-[#35151C]/10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div className="space-y-1.5">
+                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#35151C] tabular-nums">
+                    Até 944 recursos
+                  </p>
+                  <p className="text-base text-[#524848]">
+                    Entre intervenções, perguntas, cards e protocolos práticos na coleção completa.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#35151C] tabular-nums">
+                    Menos de 2 min
+                  </p>
+                  <p className="text-base text-[#524848]">
+                    Para localizar a intervenção ideal antes de iniciar qualquer atendimento.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#35151C] tabular-nums">
+                    100% prático
+                  </p>
+                  <p className="text-base text-[#524848]">
+                    Acesso vitalício para consultar quando quiser e aplicar já na próxima sessão.
                   </p>
                 </div>
               </div>
@@ -378,14 +416,14 @@ export default function App() {
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
               <div className="max-w-3xl mx-auto space-y-4">
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
-                  Comece hoje mesmo
+                  Condição especial por tempo limitado · Acesso imediato
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.14] text-[#35151C] [text-wrap:balance]">
                   Leve mais clareza e direção já para a sua próxima sessão.
                 </h2>
                 <p className="text-base sm:text-lg text-[#524848] leading-relaxed">
-                  Escolha o plano ideal para o seu momento profissional e acesse todo o material na
-                  hora.
+                  Garanta acesso vitalício a até 944 recursos práticos e comece a aplicar em menos
+                  de 2 minutos.
                 </p>
               </div>
 
@@ -394,13 +432,22 @@ export default function App() {
                 <div className="bg-[#FFFFFF] border border-[#35151C]/12 rounded-md p-6 sm:p-8 flex flex-col justify-between space-y-6 card-hover-subtle">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#672A32]">
-                      Plano Básico
+                      Plano Básico · 5 materiais
                     </p>
-                    <p className="font-editorial text-3xl font-semibold text-[#35151C] mt-2 tabular-nums">
-                      R$ 14,90
-                    </p>
+                    <div className="mt-3 space-y-0.5 tabular-nums">
+                      <p className="text-xs text-[#524848]/75">
+                        <span className="line-through">De {BASICO_OLD_PRICE_DISPLAY}</span>{' '}
+                        <span className="font-semibold text-[#672A32]">· 74% OFF</span>
+                      </p>
+                      <p className="font-editorial text-3xl font-semibold text-[#35151C]">
+                        <span className="font-sans text-sm font-normal text-[#524848] mr-1.5">
+                          Por
+                        </span>
+                        {BASICO_PRICE_DISPLAY}
+                      </p>
+                    </div>
                     <p className="text-base text-[#524848] mt-2 leading-relaxed">
-                      Guia das 5 Feridas + 4 bônus principais
+                      276 recursos: Guia das 5 Feridas + 4 bônus principais
                     </p>
                   </div>
                   <div className="space-y-2.5">
@@ -412,7 +459,9 @@ export default function App() {
                     >
                       QUERO O BÁSICO
                     </a>
-                    <p className="text-center text-xs text-[#524848]">Acesso imediato</p>
+                    <p className="text-center text-xs text-[#524848]">
+                      Acesso imediato · Economize R$ 50,00
+                    </p>
                   </div>
                 </div>
 
@@ -420,13 +469,22 @@ export default function App() {
                 <div className="bg-[#FFFFFF] border border-[#672A32]/45 rounded-md p-6 sm:p-8 flex flex-col justify-between space-y-6 card-hover-subtle">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#672A32]">
-                      Plano Completo
+                      Plano Completo · +53% recursos
                     </p>
-                    <p className="font-editorial text-3xl font-semibold text-[#35151C] mt-2 tabular-nums">
-                      R$ 23,90
-                    </p>
+                    <div className="mt-3 space-y-0.5 tabular-nums">
+                      <p className="text-xs text-[#524848]/75">
+                        <span className="line-through">De {COMPLETO_OLD_PRICE_DISPLAY}</span>{' '}
+                        <span className="font-semibold text-[#672A32]">· 72% OFF</span>
+                      </p>
+                      <p className="font-editorial text-3xl font-semibold text-[#35151C]">
+                        <span className="font-sans text-sm font-normal text-[#524848] mr-1.5">
+                          Por
+                        </span>
+                        {COMPLETO_PRICE_DISPLAY}
+                      </p>
+                    </div>
                     <p className="text-base text-[#524848] mt-2 leading-relaxed">
-                      Tudo do Básico + 147 Técnicas para as Feridas da Infância
+                      423 recursos em 6 materiais (+147 Técnicas da Infância)
                     </p>
                   </div>
                   <div className="space-y-2.5">
@@ -438,7 +496,9 @@ export default function App() {
                     >
                       QUERO O COMPLETO
                     </a>
-                    <p className="text-center text-xs text-[#524848]">Acesso imediato</p>
+                    <p className="text-center text-xs text-[#524848]">
+                      Acesso imediato · Economize R$ 70,00
+                    </p>
                   </div>
                 </div>
 
@@ -446,14 +506,22 @@ export default function App() {
                 <div className="bg-[#35151C] text-[#F7F1E7] border border-[#C5A36B]/80 rounded-md p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-[0_18px_36px_-16px_rgba(53,21,28,0.38)] card-hover-subtle">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C5A36B]">
-                      Pacote Premium
+                      Melhor oferta · Pacote Premium
                     </p>
-                    <p className="font-editorial text-3xl font-semibold text-[#FFFFFF] mt-2 tabular-nums">
-                      {PREMIUM_PRICE_DISPLAY}
-                    </p>
+                    <div className="mt-3 space-y-0.5 tabular-nums">
+                      <p className="text-xs text-[#F7F1E7]/65">
+                        <span className="line-through">De {PREMIUM_OLD_PRICE_DISPLAY}</span>{' '}
+                        <span className="font-semibold text-[#C5A36B]">· 74% OFF</span>
+                      </p>
+                      <p className="font-editorial text-3xl font-semibold text-[#FFFFFF]">
+                        <span className="font-sans text-sm font-normal text-[#F7F1E7]/80 mr-1.5">
+                          Por
+                        </span>
+                        {PREMIUM_PRICE_DISPLAY}
+                      </p>
+                    </div>
                     <p className="text-base text-[#F7F1E7]/85 mt-2 leading-relaxed">
-                      Tudo do Completo + 47 Mecanismos, Primeiros Socorros, 444 Perguntas e Guia
-                      Anti-Burnout
+                      944 recursos práticos em 10 materiais completos
                     </p>
                   </div>
                   <div className="space-y-2.5">
@@ -466,13 +534,15 @@ export default function App() {
                       <span>QUERO O PREMIUM</span>
                       <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
                     </a>
-                    <p className="text-center text-xs text-[#F7F1E7]/80">Acesso imediato</p>
+                    <p className="text-center text-xs text-[#F7F1E7]/80">
+                      Acesso imediato · Economize R$ 110,00
+                    </p>
                   </div>
                 </div>
               </div>
 
               <p className="text-sm sm:text-base text-[#524848]">
-                Acesso imediato após confirmação · Pagamento único · Sem mensalidades
+                Acesso imediato e vitalício após confirmação · Pagamento único · Sem mensalidades
               </p>
             </div>
           </section>

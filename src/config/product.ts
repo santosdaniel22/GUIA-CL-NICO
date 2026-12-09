@@ -7,9 +7,14 @@ export const CHECKOUT_COMPLETO = 'https://pay.seucheckout.com/plano-completo';
 export const CHECKOUT_PREMIUM = 'https://pay.cakto.com.br/SEU-LINK-CHECKOUT-PREMIUM';
 
 /**
- * Preço configurável do Pacote Premium.
- * Substitua pelo valor definido quando publicar a oferta.
+ * Preço configurável dos planos.
+ * Substitua caso deseje atualizar os valores da oferta.
  */
+export const BASICO_OLD_PRICE_DISPLAY = 'R$ 67,90';
+export const BASICO_PRICE_DISPLAY = 'R$ 17,90';
+export const COMPLETO_OLD_PRICE_DISPLAY = 'R$ 97,90';
+export const COMPLETO_PRICE_DISPLAY = 'R$ 27,90';
+export const PREMIUM_OLD_PRICE_DISPLAY = 'R$ 147,90';
 export const PREMIUM_PRICE_DISPLAY = 'R$ 37,90';
 
 /**
@@ -343,7 +348,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'diferenca-tres-planos',
     question: 'Qual a diferença entre os três planos?',
     answer:
-      'O Plano Básico (R$ 14,90) entrega o Guia Clínico das 5 Feridas Emocionais com 135 intervenções e os 4 bônus principais. O Plano Completo (R$ 23,90) inclui tudo do Básico mais o material 147 Técnicas para as Feridas da Infância, por R$ 9,00 de diferença. Já o Pacote Premium inclui tudo do Completo mais 47 Mecanismos de Defesa Baseados na Psicanálise de Freud, Kit de Primeiros Socorros Emocionais, 444 Perguntas que Nenhum Paciente Consegue Ignorar e o Guia Anti-Burnout para Terapeutas.',
+      'O Plano Básico (R$ 17,90) entrega o Guia Clínico das 5 Feridas Emocionais com 135 intervenções e os 4 bônus principais. O Plano Completo (R$ 27,90) inclui tudo do Básico mais o material 147 Técnicas para as Feridas da Infância, por R$ 10,00 de diferença. Já o Pacote Premium (R$ 37,90) inclui tudo do Completo mais 47 Mecanismos de Defesa Baseados na Psicanálise de Freud, Kit de Primeiros Socorros Emocionais, 444 Perguntas que Nenhum Paciente Consegue Ignorar e o Guia Anti-Burnout para Terapeutas.',
   },
   {
     id: 'incluido-premium',

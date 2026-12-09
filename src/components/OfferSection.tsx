@@ -3,11 +3,16 @@ import { ArrowRight, Check } from 'lucide-react';
 import {
   BASIC_PLAN_BONUS_ITEMS,
   BASIC_PLAN_INCLUDE_ITEMS,
+  BASICO_OLD_PRICE_DISPLAY,
+  BASICO_PRICE_DISPLAY,
   CHECKOUT_BASICO,
   CHECKOUT_COMPLETO,
   CHECKOUT_PREMIUM,
+  COMPLETO_OLD_PRICE_DISPLAY,
+  COMPLETO_PRICE_DISPLAY,
   PREMIUM_DEFENSE_TOPICS,
   PREMIUM_MATERIALS,
+  PREMIUM_OLD_PRICE_DISPLAY,
   PREMIUM_PRICE_DISPLAY,
 } from '../config/product';
 import { ExtraVolumeMockup, PremiumBookMockup } from './ProductMockups';
@@ -22,13 +27,13 @@ export function OfferSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-4">
           <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#672A32]">
-            Pagamento único · Sem mensalidades
+            Condição especial por tempo limitado · Acesso vitalício
           </p>
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.14] text-[#35151C] [text-wrap:balance]">
             Escolha o plano ideal para o seu momento profissional
           </h2>
           <p className="text-base text-[#524848] leading-relaxed">
-            Compare as três opções e comece hoje mesmo com acesso imediato.
+            Compare o volume de materiais de cada plano e libere seu acesso imediato.
           </p>
         </div>
 
@@ -37,16 +42,35 @@ export function OfferSection() {
           <article className="bg-[#FFFFFF] text-[#292525] rounded-md border border-[#35151C]/12 shadow-[0_12px_30px_-18px_rgba(53,21,28,0.16)] p-8 flex flex-col justify-between card-hover-subtle">
             <div>
               <div className="border-b border-[#35151C]/10 pb-6">
-                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
-                  PLANO BÁSICO
-                </p>
-                <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#35151C] tabular-nums">
-                    R$ 14,90
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
+                    PLANO BÁSICO
+                  </p>
+                  <span className="text-xs font-medium text-[#524848] tabular-nums">
+                    5 materiais · 276 recursos
                   </span>
                 </div>
-                <p className="mt-2 text-base text-[#524848]">
-                  Os materiais essenciais para começar.
+                <div className="mt-4 space-y-1">
+                  <div className="flex items-center gap-2.5 text-sm tabular-nums">
+                    <span className="text-[#524848]/75 line-through">
+                      De {BASICO_OLD_PRICE_DISPLAY}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#672A32]">
+                      74% OFF
+                    </span>
+                  </div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-sm font-medium text-[#524848]">Por</span>
+                    <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#35151C] tabular-nums whitespace-nowrap">
+                      {BASICO_PRICE_DISPLAY}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#672A32] tabular-nums">
+                    Economize R$ 50,00 hoje
+                  </p>
+                </div>
+                <p className="mt-3 text-base text-[#524848]">
+                  Os materiais essenciais para aplicar ainda hoje.
                 </p>
               </div>
 
@@ -106,10 +130,10 @@ export function OfferSection() {
             <div>
               <div className="mb-4 pb-2.5 border-b border-[#35151C]/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#672A32]">
-                  MAIS CONTEÚDO
+                  +53% RECURSOS
                 </span>
                 <span className="text-xs font-medium text-[#524848] tabular-nums">
-                  + R$ 9,00 vs Básico
+                  6 materiais · 423 recursos
                 </span>
               </div>
 
@@ -117,13 +141,27 @@ export function OfferSection() {
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#35151C]">
                   PLANO COMPLETO
                 </p>
-                <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#35151C] tabular-nums">
-                    R$ 23,90
-                  </span>
+                <div className="mt-4 space-y-1">
+                  <div className="flex items-center gap-2.5 text-sm tabular-nums">
+                    <span className="text-[#524848]/75 line-through">
+                      De {COMPLETO_OLD_PRICE_DISPLAY}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#672A32]">
+                      72% OFF
+                    </span>
+                  </div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-sm font-medium text-[#524848]">Por</span>
+                    <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#35151C] tabular-nums whitespace-nowrap">
+                      {COMPLETO_PRICE_DISPLAY}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#672A32] tabular-nums">
+                    Economize R$ 70,00 hoje
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-[#524848]">
-                  Amplie seu repertório com um material adicional.
+                <p className="mt-3 text-sm text-[#524848]">
+                  Soma +147 técnicas ao acervo por apenas +R$ 10,00.
                 </p>
               </div>
 
@@ -148,12 +186,9 @@ export function OfferSection() {
                 </div>
 
                 <p className="text-sm leading-relaxed text-[#524848]">
-                  Por apenas <strong className="font-semibold text-[#35151C] tabular-nums">R$ 9,00</strong> a
-                  mais que o Básico, você recebe também{' '}
-                  <strong className="font-semibold text-[#35151C]">
-                    147 Técnicas para as Feridas da Infância
-                  </strong>
-                  .
+                  Por <strong className="font-semibold text-[#35151C] tabular-nums">+R$ 10,00</strong>{' '}
+                  sobre o Básico, você ganha <strong className="font-semibold text-[#35151C]">53% mais recursos práticos</strong>{' '}
+                  (total de 423 itens prontos).
                 </p>
 
                 <div className="pt-4 border-t border-[#35151C]/10 space-y-2.5">
@@ -193,23 +228,39 @@ export function OfferSection() {
             <div>
               <div className="mb-4 pb-2.5 border-b border-[#C5A36B]/30 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C5A36B]">
-                  ACESSO MAIS COMPLETO
+                  MELHOR OFERTA · 100% DA COLEÇÃO
                 </span>
-                <span className="text-xs font-medium text-[#F7F1E7]/75">Coleção completa</span>
+                <span className="text-xs font-medium text-[#F7F1E7]/75 tabular-nums">
+                  10 materiais
+                </span>
               </div>
 
               <div className="border-b border-[#C5A36B]/20 pb-6">
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#C5A36B]">
                   PACOTE PREMIUM
                 </p>
-                <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#FFFFFF] tabular-nums">
-                    {PREMIUM_PRICE_DISPLAY}
-                  </span>
+                <div className="mt-4 space-y-1">
+                  <div className="flex items-center gap-2.5 text-sm tabular-nums">
+                    <span className="text-[#F7F1E7]/60 line-through">
+                      De {PREMIUM_OLD_PRICE_DISPLAY}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A36B]">
+                      74% OFF
+                    </span>
+                  </div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-sm font-medium text-[#F7F1E7]/80">Por</span>
+                    <span className="font-editorial text-4xl sm:text-[44px] font-semibold text-[#FFFFFF] tabular-nums whitespace-nowrap">
+                      {PREMIUM_PRICE_DISPLAY}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#C5A36B] tabular-nums">
+                    Economize R$ 110,00 hoje · 3,4x mais recursos
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-[#F7F1E7]/85 leading-relaxed">
-                  Um pacote ampliado de recursos para aprofundar seu repertório profissional e ter
-                  materiais de apoio para diferentes situações do atendimento.
+                <p className="mt-3 text-sm text-[#F7F1E7]/85 leading-relaxed">
+                  944 recursos práticos em 10 materiais completos para responder a qualquer momento da
+                  sessão em poucos minutos.
                 </p>
               </div>
 
@@ -221,8 +272,7 @@ export function OfferSection() {
                   ))}
                 </div>
                 <p className="text-xs font-medium leading-relaxed text-[#35151C] text-center">
-                  Mais materiais. Mais possibilidades. Um pacote completo de recursos para sua
-                  prática profissional.
+                  100% do acervo liberado na hora: +940 intervenções, técnicas, cards e protocolos.
                 </p>
               </div>
 
@@ -309,7 +359,7 @@ export function OfferSection() {
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
               </a>
               <p className="text-center text-xs text-[#F7F1E7]/75">
-                Acesso imediato · Inclui todos os materiais do Básico e Completo
+                Acesso imediato · Condição especial por tempo limitado
               </p>
             </div>
           </article>

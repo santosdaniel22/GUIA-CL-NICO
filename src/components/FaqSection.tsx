@@ -9,8 +9,9 @@ export function FaqSection() {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
+  // ALTERADO: Espaçamento múltiplo de 8px (py-24 sm:py-32), bordas rounded-md e texto >=16px
   return (
-    <section id="faq" className="bg-[#FFFFFF] py-20 sm:py-24 border-b border-[#35151C]/8">
+    <section id="faq" className="bg-[#FFFFFF] py-24 sm:py-32 border-b border-[#35151C]/8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
           <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
@@ -21,7 +22,7 @@ export function FaqSection() {
           </h2>
         </div>
 
-        <div className="divide-y divide-[#35151C]/10 border-y border-[#35151C]/10 bg-[#FBF8F3] rounded-sm px-5 sm:px-8">
+        <div className="divide-y divide-[#35151C]/10 border-y border-[#35151C]/10 bg-[#FBF8F3] rounded-md px-6 sm:px-8">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -36,7 +37,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(item.id)}
-                    className="w-full py-5 text-left flex items-center justify-between gap-4 text-[#292525] hover:text-[#35151C] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+                    className="w-full min-h-[56px] py-5 text-left flex items-center justify-between gap-4 text-[#292525] hover:text-[#35151C] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
                   >
                     <span className="font-editorial text-xl sm:text-[22px] font-semibold leading-snug">
                       {item.question}
@@ -54,7 +55,7 @@ export function FaqSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="pb-5 pr-8 text-sm sm:text-[15px] leading-relaxed text-[#524848]"
+                  className="pb-6 pr-8 text-base leading-relaxed text-[#524848]"
                 >
                   {item.answer}
                 </div>

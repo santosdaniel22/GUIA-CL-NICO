@@ -5,14 +5,17 @@ export function HeroBookMockup() {
   const [imageFailed, setImageFailed] = useState(false);
   const imageSrc = CUSTOM_COVER_IMAGE_URL || '/assets/aistudio/image_a10b6b16.png';
 
+  // ALTERADO: Raio padronizado rounded-md e carregamento imediato da dobra principal
   return (
     <div className="relative mx-auto w-full max-w-[430px] lg:max-w-[460px] select-none">
-      <div className="relative overflow-hidden rounded-sm border border-[#35151C]/12 bg-[#EFE6D8] shadow-[0_22px_46px_-16px_rgba(53,21,28,0.28)] aspect-square">
+      <div className="relative overflow-hidden rounded-md border border-[#35151C]/12 bg-[#EFE6D8] shadow-[0_22px_46px_-16px_rgba(53,21,28,0.28)] aspect-square">
         {!imageFailed ? (
           <img
             src={imageSrc}
             alt="Guia Clínico das 5 Feridas Emocionais — livro em apresentação editorial"
             referrerPolicy="no-referrer"
+            loading="eager"
+            decoding="async"
             onError={() => setImageFailed(true)}
             className="w-full h-full object-cover"
           />
@@ -47,6 +50,7 @@ export function BonusMockup({ type, title, imageUrl }: BonusMockupProps) {
           alt={`Ilustração editorial do material ${title}`}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           onError={() => setImgFailed(true)}
           className="w-full h-full object-cover object-center"
         />

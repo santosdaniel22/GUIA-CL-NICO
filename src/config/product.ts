@@ -30,14 +30,16 @@ export const COVER_ANTI_BURNOUT_URL: string | null = '/assets/aistudio/image_cb8
 
 export type WoundIconKey = 'rejeicao' | 'abandono' | 'humilhacao' | 'traicao' | 'injustica';
 
+/* ALTERADO: Cores suaves de mesma saturação, frase de reconhecimento em 1 linha e texto direto por ferida */
 export interface WoundModule {
   id: WoundIconKey;
   number: string;
   title: string;
   count: string;
   accentColor: string;
+  softTint: string;
+  recognition: string;
   coverImage: string;
-  summary: string;
 }
 
 export const WOUND_MODULES: WoundModule[] = [
@@ -45,51 +47,51 @@ export const WOUND_MODULES: WoundModule[] = [
     id: 'rejeicao',
     number: '01',
     title: 'REJEIÇÃO',
-    count: '27 intervenções',
-    accentColor: '#672A32',
+    count: '27 passos',
+    accentColor: '#7A4254',
+    softTint: '#FAF3F5',
+    recognition: 'Quando o medo de não ser aceito gera fuga, silêncio e autodesvalorização.',
     coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223044_c2b1255c.png',
-    summary:
-      'Intervenções voltadas à identificação de mecanismos de fuga, autodesvalorização e retraimento diante do vínculo.',
   },
   {
     id: 'abandono',
     number: '02',
     title: 'ABANDONO',
-    count: '27 intervenções',
-    accentColor: '#7A4843',
+    count: '27 passos',
+    accentColor: '#465D78',
+    softTint: '#F2F6FA',
+    recognition: 'Quando o receio da solidão alimenta dependência e busca por validação.',
     coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223103_fa0d8a0b.png',
-    summary:
-      'Recursos estruturados para mapear dependência emocional, medo da solidão e busca incessante por validação externa.',
   },
   {
     id: 'humilhacao',
     number: '03',
     title: 'HUMILHAÇÃO',
-    count: '27 intervenções',
-    accentColor: '#5B2B35',
+    count: '27 passos',
+    accentColor: '#785B3F',
+    softTint: '#FAF6F1',
+    recognition: 'Quando a vergonha internalizada leva à sobrecarga e à anulação pessoal.',
     coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223121_64f3a7c8.png',
-    summary:
-      'Conduções práticas para trabalhar vergonha internalizada, sobrecarga por excesso de controle e negação das próprias necessidades.',
   },
   {
     id: 'traicao',
     number: '04',
     title: 'TRAIÇÃO',
-    count: '27 intervenções',
-    accentColor: '#35151C',
+    count: '27 passos',
+    accentColor: '#4A6857',
+    softTint: '#F3F7F5',
+    recognition: 'Quando a necessidade de controle surge para evitar novas rupturas de confiança.',
     coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223139_12d8ce78.png',
-    summary:
-      'Direcionamentos para abordar hipervigilância, necessidade de controle, desconfiança e rigidez nas relações.',
   },
   {
     id: 'injustica',
     number: '05',
     title: 'INJUSTIÇA',
-    count: '27 intervenções',
-    accentColor: '#8B6B3E',
+    count: '27 passos',
+    accentColor: '#875442',
+    softTint: '#FBF4F2',
+    recognition: 'Quando a rigidez e o perfeccionismo tentam proteger contra a vulnerabilidade.',
     coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223154_0d33a8d6.png',
-    summary:
-      'Estratégias organizadas para investigar perfeccionismo defensivo, autocobrança elevada e distanciamento afetivo.',
   },
 ];
 
@@ -99,30 +101,27 @@ export interface InterventionElement {
   description: string;
 }
 
+/* ALTERADO: Descrições mais diretas e objetivas (máx. 2 linhas) */
 export const INTERVENTION_ELEMENTS: InterventionElement[] = [
   {
     number: '01',
     title: 'Objetivo clínico',
-    description:
-      'Define com clareza a finalidade da intervenção antes de aplicá-la na condução do atendimento.',
+    description: 'Mostra com clareza o que trabalhar antes de iniciar a intervenção.',
   },
   {
     number: '02',
     title: 'Passo a passo',
-    description:
-      'Apresenta uma sequência lógica e organizada para guiar o diálogo clínico com mais segurança.',
+    description: 'Traz uma sequência simples para guiar a conversa com segurança.',
   },
   {
     number: '03',
     title: 'Perguntas-chave',
-    description:
-      'Reúne questionamentos direcionados para aprofundar a escuta e revelar padrões emocionais.',
+    description: 'Reúne perguntas diretas que ajudam o paciente a enxergar padrões.',
   },
   {
     number: '04',
-    title: 'Frase pronta para o paciente',
-    description:
-      'Oferece uma formulação verbal clara e cuidadosa para utilizar diretamente durante a sessão.',
+    title: 'Frase pronta',
+    description: 'Entrega uma formulação acolhedora pronta para usar na sessão.',
   },
 ];
 
@@ -147,7 +146,7 @@ export const BONUS_ITEMS: BonusItem[] = [
     title: '75 Perguntas que Revelam Padrões Emocionais',
     subtitle: 'Repertório investigativo',
     description:
-      'Um acervo organizado de perguntas direcionadas para facilitar a investigação clínica e ajudar o paciente a reconhecer repetições em sua história.',
+      'Perguntas direcionadas para ajudar o paciente a reconhecer repetições em sua história.',
   },
   {
     id: '33-intervencoes-trava',
@@ -157,7 +156,7 @@ export const BONUS_ITEMS: BonusItem[] = [
     title: '33 Intervenções Para Quando o Paciente Trava',
     subtitle: 'Manejo de bloqueios em sessão',
     description:
-      'Recursos práticos para momentos de silêncio defensivo, racionalização excessiva ou dificuldade de elaboração durante o atendimento.',
+      'Apoio prático para destravar momentos de silêncio ou dificuldade de fala na sessão.',
   },
   {
     id: 'roteiro-encerramento',
@@ -167,7 +166,7 @@ export const BONUS_ITEMS: BonusItem[] = [
     title: 'Roteiro de Encerramento de Sessão',
     subtitle: 'Estrutura de fechamento',
     description:
-      'Guia objetivo para organizar os minutos finais do encontro, favorecendo síntese, continuidade do processo e fechamento cuidadoso.',
+      'Guia objetivo para organizar os minutos finais com síntese e continuidade cuidadosa.',
   },
   {
     id: '33-cards-crise',
@@ -177,7 +176,7 @@ export const BONUS_ITEMS: BonusItem[] = [
     title: '33 Cards para Crise Emocional',
     subtitle: 'Apoio imediato e estruturado',
     description:
-      'Conjunto de cards objetivos para orientar a condução diante de momentos de intensa ativação emocional.',
+      'Cards práticos para orientar sua condução em momentos de intensa ativação emocional.',
   },
 ];
 

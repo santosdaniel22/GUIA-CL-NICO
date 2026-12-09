@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* ALTERADO: Padronização de paleta (principal, destaque e neutras), fontes e raios via CSS variables */
+:root {
+  --color-primary: #35151C;
+  --color-primary-hover: #672A32;
+  --color-accent: #C5A36B;
+  --color-accent-hover: #D4B682;
+  --color-neutral-bg: #F7F1E7;
+  --color-neutral-soft: #FBF8F3;
+  --color-neutral-surface: #FFFFFF;
+  --color-ink: #292525;
+  --color-ink-muted: #524848;
+  --radius-standard: 6px;
+}
+
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -15,16 +29,32 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #292525;
-    background-color: #F7F1E7;
+    font-size: 16px;
+    color: var(--color-ink);
+    background-color: var(--color-neutral-bg);
     scroll-behavior: smooth;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
     letter-spacing: -0.01em;
   }
+}
+
+/* ALTERADO: Microinterações sutis nos cards e botões (200ms) */
+.card-hover-subtle {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card-hover-subtle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -18px rgba(53, 21, 28, 0.22);
 }
 
 /* Texturas sutis e harmoniosas de linho e papel editorial */
@@ -67,5 +97,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .card-hover-subtle,
+  .card-hover-subtle:hover {
+    transition: none;
+    transform: none;
   }
 }

@@ -20,10 +20,11 @@ function CellIndicator({ included, label }: { included: boolean; label: string }
 }
 
 export function ComparisonSection() {
+  // ALTERADO: Espaçamento múltiplo de 8px (py-24 sm:py-32) e bordas rounded-md
   return (
     <section
       id="comparativo"
-      className="bg-[#F7F1E7] py-20 sm:py-24 border-b border-[#35151C]/10"
+      className="bg-[#F7F1E7] py-24 sm:py-32 border-b border-[#35151C]/10"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-3 mb-12">
@@ -36,7 +37,7 @@ export function ComparisonSection() {
         </div>
 
         {/* Desktop Table */}
-        <div className="hidden md:block bg-[#FFFFFF] border border-[#35151C]/15 rounded-sm overflow-hidden">
+        <div className="hidden md:block bg-[#FFFFFF] border border-[#35151C]/15 rounded-md overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#35151C]/15 bg-[#FFFFFF]">
@@ -95,7 +96,7 @@ export function ComparisonSection() {
           {COMPARISON_ROWS.map((row) => (
             <div
               key={row.feature}
-              className="bg-[#FFFFFF] border border-[#35151C]/12 rounded-sm p-4 space-y-3"
+              className="bg-[#FFFFFF] border border-[#35151C]/12 rounded-md p-4 space-y-3"
             >
               <p className="font-semibold text-sm text-[#35151C]">{row.feature}</p>
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#35151C]/10 text-center text-xs">

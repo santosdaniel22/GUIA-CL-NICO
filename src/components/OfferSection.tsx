@@ -13,10 +13,11 @@ import {
 import { ExtraVolumeMockup, PremiumBookMockup } from './ProductMockups';
 
 export function OfferSection() {
+  // ALTERADO: Espaçamento múltiplo de 8px (py-24 sm:py-32), bordas rounded-md e hover sutil nos cards
   return (
     <section
       id="ofertas"
-      className="bg-[#F7F1E7] text-[#292525] py-20 sm:py-24 lg:py-28 border-b border-[#35151C]/8"
+      className="bg-[#F7F1E7] text-[#292525] py-24 sm:py-32 border-b border-[#35151C]/8"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-4">
@@ -26,15 +27,14 @@ export function OfferSection() {
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.14] text-[#35151C] [text-wrap:balance]">
             Escolha o plano ideal para o seu momento profissional
           </h2>
-          <p className="text-sm sm:text-base text-[#524848] leading-relaxed">
-            Compare as três opções de acesso e escolha os materiais que melhor apoiam a sua
-            condução clínica.
+          <p className="text-base text-[#524848] leading-relaxed">
+            Compare as três opções e comece hoje mesmo com acesso imediato.
           </p>
         </div>
 
-        <div className="mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+        <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {/* PLANO 1 — BÁSICO */}
-          <article className="bg-[#FFFFFF] text-[#292525] rounded-sm border border-[#35151C]/12 shadow-[0_12px_30px_-18px_rgba(53,21,28,0.16)] p-7 sm:p-8 flex flex-col justify-between">
+          <article className="bg-[#FFFFFF] text-[#292525] rounded-md border border-[#35151C]/12 shadow-[0_12px_30px_-18px_rgba(53,21,28,0.16)] p-8 flex flex-col justify-between card-hover-subtle">
             <div>
               <div className="border-b border-[#35151C]/10 pb-6">
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
@@ -45,7 +45,7 @@ export function OfferSection() {
                     R$ 14,90
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-[#524848]">
+                <p className="mt-2 text-base text-[#524848]">
                   Os materiais essenciais para começar.
                 </p>
               </div>
@@ -92,17 +92,17 @@ export function OfferSection() {
                 href={CHECKOUT_BASICO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
               >
                 <span>QUERO O PLANO BÁSICO</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
               </a>
-              <p className="text-center text-xs text-[#524848]">Pagamento único</p>
+              <p className="text-center text-xs text-[#524848]">Acesso imediato · Pagamento único</p>
             </div>
           </article>
 
           {/* PLANO 2 — COMPLETO */}
-          <article className="bg-[#FFFFFF] text-[#292525] rounded-sm border border-[#672A32]/45 shadow-[0_14px_34px_-18px_rgba(53,21,28,0.22)] p-7 sm:p-8 flex flex-col justify-between">
+          <article className="bg-[#FFFFFF] text-[#292525] rounded-md border border-[#672A32]/45 shadow-[0_14px_34px_-18px_rgba(53,21,28,0.22)] p-8 flex flex-col justify-between card-hover-subtle">
             <div>
               <div className="mb-4 pb-2.5 border-b border-[#35151C]/10 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#672A32]">
@@ -179,17 +179,17 @@ export function OfferSection() {
                 href={CHECKOUT_COMPLETO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
               >
                 <span>QUERO O PLANO COMPLETO</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
               </a>
-              <p className="text-center text-xs text-[#524848]">Pagamento único</p>
+              <p className="text-center text-xs text-[#524848]">Acesso imediato · Pagamento único</p>
             </div>
           </article>
 
           {/* PLANO 3 — PREMIUM */}
-          <article className="bg-[#35151C] text-[#F7F1E7] rounded-sm border border-[#C5A36B]/80 shadow-[0_24px_48px_-18px_rgba(53,21,28,0.42)] p-7 sm:p-8 flex flex-col justify-between">
+          <article className="bg-[#35151C] text-[#F7F1E7] rounded-md border border-[#C5A36B]/80 shadow-[0_24px_48px_-18px_rgba(53,21,28,0.42)] p-8 flex flex-col justify-between card-hover-subtle">
             <div>
               <div className="mb-4 pb-2.5 border-b border-[#C5A36B]/30 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C5A36B]">
@@ -214,7 +214,7 @@ export function OfferSection() {
               </div>
 
               {/* Área especial creme + dourado com miniaturas dos materiais */}
-              <div className="mt-6 bg-[#F7F1E7] text-[#292525] border border-[#C5A36B] rounded-sm p-4 space-y-3">
+              <div className="mt-6 bg-[#F7F1E7] text-[#292525] border border-[#C5A36B] rounded-md p-4 space-y-3">
                 <div className="grid grid-cols-4 gap-2">
                   {PREMIUM_MATERIALS.map((mat) => (
                     <PremiumBookMockup key={mat.key} material={mat} compact />
@@ -303,13 +303,13 @@ export function OfferSection() {
                 href={CHECKOUT_PREMIUM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[54px] px-5 py-4 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#C5A36B] hover:bg-[#D4B682] rounded-sm shadow-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36B]"
+                className="w-full min-h-[54px] px-5 py-4 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#C5A36B] hover:bg-[#D4B682] rounded-md shadow-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36B]"
               >
                 <span>QUERO O PACOTE PREMIUM</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
               </a>
               <p className="text-center text-xs text-[#F7F1E7]/75">
-                Pagamento único · Inclui todos os materiais do Básico e Completo
+                Acesso imediato · Inclui todos os materiais do Básico e Completo
               </p>
             </div>
           </article>

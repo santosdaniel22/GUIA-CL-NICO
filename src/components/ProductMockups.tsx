@@ -41,14 +41,14 @@ export function BonusMockup({ type, title, imageUrl }: BonusMockupProps) {
 
   if (imageUrl && !imgFailed) {
     return (
-      <div className="relative h-64 sm:h-68 w-full bg-[#FFFFFF] border-b border-[#35151C]/8 px-6 py-5 flex items-center justify-center overflow-hidden">
+      <div className="relative h-56 sm:h-60 w-full bg-[#EFE6D8] border-b border-[#35151C]/10 overflow-hidden">
         <img
           src={imageUrl}
-          alt={`Capa representativa do material ${title}`}
+          alt={`Ilustração editorial do material ${title}`}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="h-full w-auto max-w-full object-contain rounded-xs"
+          className="w-full h-full object-cover object-center"
         />
       </div>
     );

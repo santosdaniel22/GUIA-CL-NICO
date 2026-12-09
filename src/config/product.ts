@@ -142,7 +142,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '75-perguntas',
     visualType: 'perguntas',
-    imageUrl: '/assets/aistudio/image_5c5e0c47.png',
+    imageUrl: '/assets/aistudio/bonus_1_editorial.png',
     number: 'Bônus 1',
     title: '75 Perguntas que Revelam Padrões Emocionais',
     subtitle: 'Repertório investigativo',
@@ -152,7 +152,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '33-intervencoes-trava',
     visualType: 'intervencoes',
-    imageUrl: '/assets/aistudio/image_fdb7c5e8.png',
+    imageUrl: '/assets/aistudio/bonus_2_editorial.png',
     number: 'Bônus 2',
     title: '33 Intervenções Para Quando o Paciente Trava',
     subtitle: 'Manejo de bloqueios em sessão',
@@ -162,7 +162,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: 'roteiro-encerramento',
     visualType: 'roteiro',
-    imageUrl: '/assets/aistudio/image_fa421cb2.png',
+    imageUrl: '/assets/aistudio/bonus_3_editorial.png',
     number: 'Bônus 3',
     title: 'Roteiro de Encerramento de Sessão',
     subtitle: 'Estrutura de fechamento',
@@ -172,7 +172,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '33-cards-crise',
     visualType: 'cards',
-    imageUrl: '/assets/aistudio/image_082206f6.png',
+    imageUrl: '/assets/aistudio/bonus_4_editorial.png',
     number: 'Bônus 4',
     title: '33 Cards para Crise Emocional',
     subtitle: 'Apoio imediato e estruturado',

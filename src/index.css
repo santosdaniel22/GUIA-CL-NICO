@@ -2,12 +2,14 @@
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-wine: #35151C;
   --color-burgundy: #672A32;
   --color-cream: #F7F1E7;
+  --color-cream-soft: #FBF8F3;
   --color-gold: #C5A36B;
   --color-ink: #292525;
+  --color-ink-muted: #524848;
 }
 
 @layer base {
@@ -16,29 +18,24 @@
     color: #292525;
     background-color: #F7F1E7;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
+    letter-spacing: -0.01em;
   }
 }
 
-/* Texturas editoriais de capa em linho e papel sem dependências externas */
+/* Texturas sutis e harmoniosas de linho e papel editorial */
 .book-linen-surface {
   background-color: #35151C;
   background-image:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 0.14) 100%),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.04) 0px,
-      rgba(0, 0, 0, 0.04) 1px,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -47,11 +44,11 @@
 .bordo-linen-surface {
   background-color: #672A32;
   background-image:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -59,21 +56,12 @@
 
 .cream-paper-surface {
   background-color: #F7F1E7;
-  background-image:
-    linear-gradient(155deg, #FFFFFF 0%, #F7F1E7 60%, #EFE5D5 100%);
+  background-image: linear-gradient(160deg, #FFFFFF 0%, #F7F1E7 62%, #EFE5D5 100%);
 }
 
 .wooden-desk-surface {
-  background-color: #EFE6D8;
-  background-image:
-    linear-gradient(180deg, rgba(53, 21, 28, 0.03) 0%, rgba(53, 21, 28, 0.07) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(103, 42, 50, 0.018) 0px,
-      rgba(103, 42, 50, 0.018) 2px,
-      transparent 2px,
-      transparent 14px
-    );
+  background-color: #F2EAE0;
+  background-image: linear-gradient(180deg, rgba(53, 21, 28, 0.015) 0%, rgba(53, 21, 28, 0.045) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

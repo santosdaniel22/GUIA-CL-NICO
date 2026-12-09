@@ -2,7 +2,7 @@ import React from 'react';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F1E7]/95 backdrop-blur-sm border-b border-[#35151C]/12">
+    <header className="sticky top-0 z-40 bg-[#F7F1E7]/95 backdrop-blur-sm border-b border-[#35151C]/8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         <a
           href="#hero"
@@ -13,7 +13,7 @@ export function Header() {
 
         <nav
           aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#292525]/80"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#524848]"
         >
           <a
             href="#conteudo"
@@ -44,7 +44,7 @@ export function Header() {
         <div className="flex items-center shrink-0">
           <a
             href="#ofertas"
-            className="inline-flex items-center justify-center px-4 py-2.5 text-xs sm:text-sm font-bold tracking-wide text-white bg-[#35151C] hover:bg-[#672A32] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+            className="inline-flex items-center justify-center px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide text-white bg-[#35151C] hover:bg-[#672A32] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
           >
             Ver planos
           </a>

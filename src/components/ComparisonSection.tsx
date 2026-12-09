@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, Minus } from 'lucide-react';
-import { COMPARISON_ROWS } from '../config/product';
+import { COMPARISON_ROWS, PREMIUM_PRICE_DISPLAY } from '../config/product';
 
 function CellIndicator({ included, label }: { included: boolean; label: string }) {
   if (included) {
@@ -63,8 +63,8 @@ export function ComparisonSection() {
                   <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#C5A36B]">
                     Premium
                   </span>
-                  <span className="block text-xs font-medium text-[#F7F1E7]/90 mt-1">
-                    Pacote completo
+                  <span className="block text-sm font-semibold text-[#FFFFFF] mt-1 tabular-nums">
+                    {PREMIUM_PRICE_DISPLAY}
                   </span>
                 </th>
               </tr>

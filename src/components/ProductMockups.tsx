@@ -3,126 +3,28 @@ import { BonusVisualType, CUSTOM_COVER_IMAGE_URL, PremiumMaterial } from '../con
 
 export function HeroBookMockup() {
   const [imageFailed, setImageFailed] = useState(false);
-  const showCustomCover = Boolean(CUSTOM_COVER_IMAGE_URL) && !imageFailed;
+  const imageSrc = CUSTOM_COVER_IMAGE_URL || '/assets/aistudio/image_a10b6b16.png';
 
   return (
-    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[410px] select-none">
-      {/* Plinth shadow */}
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-5 left-8 right-6 h-8 rounded-full bg-[#35151C]/20 blur-xl"
-      />
-
-      {/* Companion digital sheet peeking behind right edge */}
-      <div
-        aria-hidden="true"
-        className="hidden sm:flex flex-col justify-between absolute top-7 -right-5 bottom-5 w-44 rounded-r-sm bg-white border border-[#35151C]/15 shadow-md p-4 rotate-[2.5deg] z-0"
-      >
-        <div className="space-y-2.5 text-right">
-          <div className="h-1 w-10 ml-auto bg-[#C5A36B]" />
-          <p className="text-[9px] font-semibold tracking-[0.14em] uppercase text-[#672A32]">
-            Estrutura
-          </p>
-          <div className="space-y-1.5 pt-1">
-            <div className="h-1.5 w-full bg-[#35151C]/10 rounded-full" />
-            <div className="h-1.5 w-4/5 ml-auto bg-[#35151C]/10 rounded-full" />
-            <div className="h-1.5 w-5/6 ml-auto bg-[#35151C]/10 rounded-full" />
-          </div>
-        </div>
-        <div className="border-t border-[#35151C]/10 pt-2 text-right">
-          <span className="text-[9px] text-[#292525]/60 tabular-nums">135 intervenções</span>
-        </div>
-      </div>
-
-      {/* Main Hardcover Book Mockup */}
-      <div className="relative z-10 flex items-stretch">
-        <div className="relative w-full rounded-r-md rounded-l-xs shadow-[16px_22px_40px_-14px_rgba(53,21,28,0.42)]">
-          {/* Paper edges visible at bottom and right */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-2 translate-y-2 rounded-r-md bg-gradient-to-br from-[#F7F1E7] via-[#EDE3D2] to-[#DDD0BC] border border-[#35151C]/15"
+    <div className="relative mx-auto w-full max-w-[430px] lg:max-w-[460px] select-none">
+      <div className="relative overflow-hidden rounded-sm border border-[#35151C]/12 bg-[#EFE6D8] shadow-[0_22px_46px_-16px_rgba(53,21,28,0.28)] aspect-square">
+        {!imageFailed ? (
+          <img
+            src={imageSrc}
+            alt="Guia Clínico das 5 Feridas Emocionais — livro em apresentação editorial"
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="w-full h-full object-cover"
           />
-
-          {/* Main Cover Face */}
-          <div className="relative overflow-hidden rounded-r-md rounded-l-[2px] aspect-[3/4] book-linen-surface border border-[#C5A36B]/30">
-            {showCustomCover && CUSTOM_COVER_IMAGE_URL ? (
-              <img
-                src={CUSTOM_COVER_IMAGE_URL}
-                alt="Capa original do Guia Clínico das 5 Feridas Emocionais"
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="relative h-full w-full flex flex-col justify-between p-6 sm:p-8 pl-8 sm:pl-10 text-[#F7F1E7]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/35 via-white/10 to-transparent border-r border-black/25"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-4 left-7 border border-[#C5A36B]/45"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-[21px] left-[33px] border border-[#C5A36B]/20"
-                />
-
-                <div className="relative z-10 pt-3 text-center">
-                  <p className="text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#C5A36B] font-medium">
-                    Material Clínico Estruturado
-                  </p>
-                </div>
-
-                <div className="relative z-10 text-center space-y-4 my-auto px-2">
-                  <div className="mx-auto w-12 h-12 flex items-center justify-center">
-                    <svg
-                      viewBox="0 0 48 48"
-                      fill="none"
-                      aria-hidden="true"
-                      className="w-11 h-11 text-[#C5A36B]"
-                    >
-                      <circle cx="24" cy="24" r="21" stroke="currentColor" strokeWidth="1" strokeOpacity="0.65" />
-                      <circle cx="24" cy="24" r="15" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.4" />
-                      <path
-                        d="M24 9V39M14 24H34"
-                        stroke="currentColor"
-                        strokeWidth="0.9"
-                        strokeOpacity="0.6"
-                      />
-                      <circle cx="24" cy="24" r="3.5" stroke="currentColor" strokeWidth="1" />
-                    </svg>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h2 className="font-editorial text-2xl sm:text-[28px] font-semibold tracking-[0.03em] leading-[1.12] uppercase text-[#F7F1E7]">
-                      Guia Clínico
-                      <span className="block text-lg sm:text-xl font-medium normal-case italic text-[#C5A36B] my-1">
-                        das
-                      </span>
-                      5 Feridas Emocionais
-                    </h2>
-                  </div>
-
-                  <div className="mx-auto w-14 h-px bg-[#C5A36B]/60" />
-
-                  <p className="text-[11px] sm:text-xs text-[#F7F1E7]/85 leading-relaxed max-w-[220px] mx-auto">
-                    Rejeição · Abandono · Humilhação · Traição · Injustiça
-                  </p>
-                </div>
-
-                <div className="relative z-10 pb-2 text-center space-y-1">
-                  <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.16em] uppercase text-[#C5A36B] tabular-nums">
-                    135 Intervenções Prontas
-                  </p>
-                  <p className="text-[10px] text-[#F7F1E7]/65">
-                    Objetivos · Passo a passo · Perguntas · Frases
-                  </p>
-                </div>
-              </div>
-            )}
+        ) : (
+          <div className="h-full w-full book-linen-surface flex flex-col items-center justify-center p-8 text-center text-[#F7F1E7] space-y-3">
+            <div className="w-10 h-px bg-[#C5A36B]" />
+            <p className="font-editorial text-2xl font-semibold">
+              Guia Clínico das 5 Feridas Emocionais
+            </p>
+            <div className="w-10 h-px bg-[#C5A36B]" />
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -131,14 +33,32 @@ export function HeroBookMockup() {
 interface BonusMockupProps {
   type: BonusVisualType;
   title: string;
+  imageUrl?: string;
 }
 
-export function BonusMockup({ type, title }: BonusMockupProps) {
+export function BonusMockup({ type, title, imageUrl }: BonusMockupProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imageUrl && !imgFailed) {
+    return (
+      <div className="relative h-64 sm:h-68 w-full bg-[#FFFFFF] border-b border-[#35151C]/8 px-6 py-5 flex items-center justify-center overflow-hidden">
+        <img
+          src={imageUrl}
+          alt={`Capa representativa do material ${title}`}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="h-full w-auto max-w-full object-contain rounded-xs"
+        />
+      </div>
+    );
+  }
+
   if (type === 'perguntas') {
     return (
       <div
         aria-label={`Apresentação visual do material ${title}`}
-        className="relative h-52 w-full bg-[#FFFFFF] border-b border-[#35151C]/10 overflow-hidden flex items-center justify-center p-6"
+        className="relative h-64 sm:h-68 w-full bg-[#FFFFFF] border-b border-[#35151C]/10 overflow-hidden flex items-center justify-center p-6"
       >
         <div className="relative w-52 h-38 bg-[#F7F1E7] rounded-sm shadow-[0_12px_28px_-10px_rgba(53,21,28,0.22)] border border-[#35151C]/15 p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between border-b border-[#35151C]/12 pb-2">
@@ -288,6 +208,23 @@ export function PremiumBookMockup({ material, compact = false }: PremiumBookMock
   const isWine = material.coverStyle === 'wine';
 
   if (compact) {
+    if (showCustom && material.imageUrl) {
+      return (
+        <div
+          aria-hidden="true"
+          className="relative w-full aspect-[3/4] rounded-xs shadow-sm border border-[#C5A36B]/55 overflow-hidden bg-[#EFE6D8]"
+        >
+          <img
+            src={material.imageUrl}
+            alt={material.title}
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+      );
+    }
+
     return (
       <div
         aria-hidden="true"
@@ -297,28 +234,31 @@ export function PremiumBookMockup({ material, compact = false }: PremiumBookMock
             : 'cream-paper-surface border-[#C5A36B]/70 text-[#35151C]'
         }`}
       >
-        {showCustom && material.imageUrl ? (
-          <img
-            src={material.imageUrl}
-            alt={material.title}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <>
-            <div
-              className={`absolute inset-y-0 left-0 w-1 ${
-                isWine ? 'bg-black/35' : 'bg-[#35151C]/15'
-              }`}
-            />
-            <div className="w-4 h-px bg-[#C5A36B]" />
-            <p className="font-editorial text-[9px] sm:text-[10px] font-semibold leading-[1.1] line-clamp-4">
-              {material.title}
-            </p>
-            <div className="w-3 h-px bg-[#C5A36B]/60" />
-          </>
-        )}
+        <div
+          className={`absolute inset-y-0 left-0 w-1 ${
+            isWine ? 'bg-black/35' : 'bg-[#35151C]/15'
+          }`}
+        />
+        <div className="w-4 h-px bg-[#C5A36B]" />
+        <p className="font-editorial text-[9px] sm:text-[10px] font-semibold leading-[1.1] line-clamp-4">
+          {material.title}
+        </p>
+        <div className="w-3 h-px bg-[#C5A36B]/60" />
+      </div>
+    );
+  }
+
+  if (showCustom && material.imageUrl) {
+    return (
+      <div className="relative h-72 w-full flex items-center justify-center select-none">
+        <img
+          src={material.imageUrl}
+          alt={`Capa de ${material.title}`}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="h-full w-auto max-w-full object-contain rounded-xs shadow-[0_14px_28px_-12px_rgba(53,21,28,0.32)] border border-[#35151C]/10"
+        />
       </div>
     );
   }
@@ -338,16 +278,7 @@ export function PremiumBookMockup({ material, compact = false }: PremiumBookMock
             : 'cream-paper-surface border-[#C5A36B]/65 text-[#35151C]'
         }`}
       >
-        {showCustom && material.imageUrl ? (
-          <img
-            src={material.imageUrl}
-            alt={`Capa de ${material.title}`}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <div className="relative h-full w-full p-5 pl-6 flex flex-col justify-between text-center">
+        <div className="relative h-full w-full p-5 pl-6 flex flex-col justify-between text-center">
             {/* Spine crease */}
             <div
               aria-hidden="true"
@@ -389,7 +320,6 @@ export function PremiumBookMockup({ material, compact = false }: PremiumBookMock
               {material.subtitle}
             </p>
           </div>
-        )}
       </div>
     </div>
   );

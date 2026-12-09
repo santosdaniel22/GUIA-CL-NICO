@@ -10,7 +10,7 @@ export const CHECKOUT_PREMIUM = 'https://pay.cakto.com.br/SEU-LINK-CHECKOUT-PREM
  * Preço configurável do Pacote Premium.
  * Substitua pelo valor definido quando publicar a oferta.
  */
-export const PREMIUM_PRICE_DISPLAY = '[INSERIR PREÇO PREMIUM]';
+export const PREMIUM_PRICE_DISPLAY = 'R$ 37,90';
 
 /**
  * Canal de suporte exibido no rodapé (substitua pelo contato oficial).
@@ -22,11 +22,11 @@ export const SUPPORT_CONTACT = 'suporte@seudominio.com.br';
  * Exemplo: '/capa-guia.jpg' (adicione os arquivos na pasta /public).
  * Quando null, exibe os mockups editoriais fiéis da mesma coleção.
  */
-export const CUSTOM_COVER_IMAGE_URL: string | null = null;
-export const COVER_47_MECANISMOS_URL: string | null = null;
-export const COVER_KIT_SOCORROS_URL: string | null = null;
-export const COVER_444_PERGUNTAS_URL: string | null = null;
-export const COVER_ANTI_BURNOUT_URL: string | null = null;
+export const CUSTOM_COVER_IMAGE_URL: string | null = '/assets/aistudio/image_a10b6b16.png';
+export const COVER_47_MECANISMOS_URL: string | null = '/assets/aistudio/image_e361a4aa.png';
+export const COVER_KIT_SOCORROS_URL: string | null = '/assets/aistudio/image_68727fc3.png';
+export const COVER_444_PERGUNTAS_URL: string | null = '/assets/aistudio/image_baef6ac2.png';
+export const COVER_ANTI_BURNOUT_URL: string | null = '/assets/aistudio/image_cb8b5713.png';
 
 export type WoundIconKey = 'rejeicao' | 'abandono' | 'humilhacao' | 'traicao' | 'injustica';
 
@@ -36,6 +36,7 @@ export interface WoundModule {
   title: string;
   count: string;
   accentColor: string;
+  coverImage: string;
   summary: string;
 }
 
@@ -46,6 +47,7 @@ export const WOUND_MODULES: WoundModule[] = [
     title: 'REJEIÇÃO',
     count: '27 intervenções',
     accentColor: '#672A32',
+    coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223044_c2b1255c.png',
     summary:
       'Intervenções voltadas à identificação de mecanismos de fuga, autodesvalorização e retraimento diante do vínculo.',
   },
@@ -54,7 +56,8 @@ export const WOUND_MODULES: WoundModule[] = [
     number: '02',
     title: 'ABANDONO',
     count: '27 intervenções',
-    accentColor: '#7A4E48',
+    accentColor: '#7A4843',
+    coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223103_fa0d8a0b.png',
     summary:
       'Recursos estruturados para mapear dependência emocional, medo da solidão e busca incessante por validação externa.',
   },
@@ -63,7 +66,8 @@ export const WOUND_MODULES: WoundModule[] = [
     number: '03',
     title: 'HUMILHAÇÃO',
     count: '27 intervenções',
-    accentColor: '#5B343E',
+    accentColor: '#5B2B35',
+    coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223121_64f3a7c8.png',
     summary:
       'Conduções práticas para trabalhar vergonha internalizada, sobrecarga por excesso de controle e negação das próprias necessidades.',
   },
@@ -72,7 +76,8 @@ export const WOUND_MODULES: WoundModule[] = [
     number: '04',
     title: 'TRAIÇÃO',
     count: '27 intervenções',
-    accentColor: '#4B232C',
+    accentColor: '#35151C',
+    coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223139_12d8ce78.png',
     summary:
       'Direcionamentos para abordar hipervigilância, necessidade de controle, desconfiança e rigidez nas relações.',
   },
@@ -81,7 +86,8 @@ export const WOUND_MODULES: WoundModule[] = [
     number: '05',
     title: 'INJUSTIÇA',
     count: '27 intervenções',
-    accentColor: '#7D6038',
+    accentColor: '#8B6B3E',
+    coverImage: '/assets/aistudio/Captura_de_tela_2026-12-08_223154_0d33a8d6.png',
     summary:
       'Estratégias organizadas para investigar perfeccionismo defensivo, autocobrança elevada e distanciamento afetivo.',
   },
@@ -125,6 +131,7 @@ export type BonusVisualType = 'perguntas' | 'intervencoes' | 'roteiro' | 'cards'
 export interface BonusItem {
   id: string;
   visualType: BonusVisualType;
+  imageUrl: string;
   number: string;
   title: string;
   subtitle: string;
@@ -135,6 +142,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '75-perguntas',
     visualType: 'perguntas',
+    imageUrl: '/assets/aistudio/image_5c5e0c47.png',
     number: 'Bônus 1',
     title: '75 Perguntas que Revelam Padrões Emocionais',
     subtitle: 'Repertório investigativo',
@@ -144,6 +152,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '33-intervencoes-trava',
     visualType: 'intervencoes',
+    imageUrl: '/assets/aistudio/image_fdb7c5e8.png',
     number: 'Bônus 2',
     title: '33 Intervenções Para Quando o Paciente Trava',
     subtitle: 'Manejo de bloqueios em sessão',
@@ -153,6 +162,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: 'roteiro-encerramento',
     visualType: 'roteiro',
+    imageUrl: '/assets/aistudio/image_fa421cb2.png',
     number: 'Bônus 3',
     title: 'Roteiro de Encerramento de Sessão',
     subtitle: 'Estrutura de fechamento',
@@ -162,6 +172,7 @@ export const BONUS_ITEMS: BonusItem[] = [
   {
     id: '33-cards-crise',
     visualType: 'cards',
+    imageUrl: '/assets/aistudio/image_082206f6.png',
     number: 'Bônus 4',
     title: '33 Cards para Crise Emocional',
     subtitle: 'Apoio imediato e estruturado',

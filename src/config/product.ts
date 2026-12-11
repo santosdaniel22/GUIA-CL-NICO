@@ -29,9 +29,9 @@ export const PREMIUM_RELAMPAGO_COMPLETO_PRICE = 32.9;
 export const PREMIUM_RELAMPAGO_COMPLETO_DISPLAY = 'R$ 32,90';
 
 /**
- * Canal de suporte exibido no rodapé (substitua pelo contato oficial).
+ * Canal de suporte exibido no rodapé.
  */
-export const SUPPORT_CONTACT = 'suporte@seudominio.com.br';
+export const SUPPORT_CONTACT = 'psico.mendes@hotmail.com';
 
 /**
  * Caminhos opcionais para as imagens originais das capas enviadas pelo usuário.
@@ -384,5 +384,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Existe pagamento mensal?',
     answer:
       'Não. Todos os planos funcionam por pagamento único, sem mensalidades ou cobranças recorrentes.',
+  },
+  {
+    id: 'garantia-7-dias',
+    question: 'E se eu não gostar do material?',
+    answer:
+      'Você tem 7 dias para acessar o material. Se não for o que você esperava, devolvemos 100% do valor, sem perguntas e sem burocracia. Basta enviar um e-mail para psico.mendes@hotmail.com.',
   },
 ];

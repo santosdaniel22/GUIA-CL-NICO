@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -6,6 +6,7 @@ import {
   Lock,
   Scale,
   ShieldAlert,
+  ShieldCheck,
   UserMinus,
 } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
@@ -30,7 +31,7 @@ import { OfferSection } from './components/OfferSection';
 import { PremiumCollectionSection } from './components/PremiumCollectionSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { FaqSection } from './components/FaqSection';
-import { LegalDocType, LegalModal } from './components/LegalModal';
+import { LegalPage } from './components/LegalPage';
 import { FlashOfferModal, FlashOriginPlan } from './components/FlashOfferModal';
 import { trackInitiateCheckout } from './utils/pixel';
 
@@ -67,9 +68,33 @@ function WoundIcon({ id, color }: { id: WoundIconKey; color: string }) {
 }
 
 export default function App() {
-  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/',
+  );
   const [flashPlan, setFlashPlan] = useState<FlashOriginPlan>(null);
   const closeFlashModal = useCallback(() => setFlashPlan(null), []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateTo = useCallback((path: string) => {
+    window.history.pushState({}, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  if (currentPath === '/politica-de-privacidade') {
+    return <LegalPage type="privacidade" onNavigate={navigateTo} />;
+  }
+
+  if (currentPath === '/termos-de-uso') {
+    return <LegalPage type="termos" onNavigate={navigateTo} />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -401,11 +426,94 @@ export default function App() {
           {/* 7. SEÇÃO DE PLANOS — TRÊS OPÇÕES DE COMPRA */}
           <OfferSection onSelectPlan={setFlashPlan} />
 
+          {/* 7.5 SEÇÃO DE GARANTIA (7 DIAS) */}
+          <section
+            id="garantia"
+            className="bg-[#FBF8F3] py-20 sm:py-24 border-b border-[#35151C]/8"
+          >
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-[#FFFFFF] border border-[#C5A36B]/70 rounded-md p-8 sm:p-10 shadow-[0_12px_30px_-18px_rgba(53,21,28,0.12)] flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
+                <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-md bg-[#35151C] text-[#F7F1E7] border border-[#C5A36B]/80 flex flex-col items-center justify-center text-center p-3">
+                  <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#C5A36B] mb-1" />
+                  <span className="font-editorial text-2xl font-semibold leading-none text-[#FFFFFF]">
+                    7 dias
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C5A36B] mt-1 leading-tight">
+                    Garantia total
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
+                    7 dias de garantia incondicional
+                  </p>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-semibold leading-snug text-[#35151C]">
+                    Acesse o material sem risco por 7 dias
+                  </h2>
+                  <p className="text-base leading-relaxed text-[#524848]">
+                    Você tem 7 dias para acessar o material. Se não for o que você esperava,
+                    devolvemos 100% do valor, sem perguntas e sem burocracia. Basta enviar um e-mail
+                    para{' '}
+                    <a
+                      href={`mailto:${SUPPORT_CONTACT}`}
+                      className="font-semibold text-[#35151C] underline underline-offset-4 hover:text-[#672A32]"
+                    >
+                      {SUPPORT_CONTACT}
+                    </a>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 8. APRESENTAÇÃO VISUAL DOS MOCKUPS PREMIUM */}
           <PremiumCollectionSection />
 
           {/* 9. SEÇÃO COMPARATIVA DOS PLANOS */}
           <ComparisonSection />
+
+          {/* 9.5 SOBRE O AUTOR */}
+          <section
+            id="sobre-autor"
+            className="bg-[#FBF8F3] py-24 sm:py-32 border-b border-[#35151C]/8"
+          >
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-[#FFFFFF] border border-[#35151C]/12 rounded-md p-8 sm:p-12 shadow-[0_12px_30px_-18px_rgba(53,21,28,0.12)] space-y-6">
+                <div className="space-y-3">
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#672A32]">
+                    Sobre o autor
+                  </p>
+                  <h2 className="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.15] text-[#35151C] [text-wrap:balance]">
+                    Augusto Mendes — Psicólogo Clínico
+                  </h2>
+                  <div className="w-12 h-px bg-[#C5A36B]" aria-hidden="true" />
+                </div>
+
+                <p className="text-base sm:text-lg leading-relaxed text-[#524848]">
+                  Sou psicólogo clínico e criador do Guia Clínico das 5 Feridas Emocionais. Nos
+                  primeiros anos de consultório, eu vivi na pele o que todo psicólogo conhece: o
+                  paciente que senta, fala duas frases e cala — e a sensação de não saber qual
+                  pergunta fazer. Foi estudando as feridas de rejeição, abandono, humilhação, traição
+                  e injustiça que eu percebi que o problema não era falta de escuta, e sim falta de
+                  um mapa: quando a ferida ativa é identificada, a sessão ganha direção. A partir
+                  disso, organizei 135 intervenções em um passo a passo clínico, com perguntas-chave
+                  e frases prontas, para que nenhum psicólogo precise improvisar na sessão. Hoje, meu
+                  guia acompanha psicólogos em todo o Brasil que querem conduzir sessões mais
+                  seguras, profundas e estruturadas.
+                </p>
+
+                <div className="pt-2 border-t border-[#35151C]/10 flex items-center justify-between text-sm text-[#524848]">
+                  <span className="font-editorial italic text-xl font-medium text-[#35151C]">
+                    Augusto Mendes
+                  </span>
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#672A32] font-semibold">
+                    Criador do Guia Clínico
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
 
           {/* 10. PERGUNTAS FREQUENTES */}
           <FaqSection />
@@ -565,35 +673,49 @@ export default function App() {
                   <span>Guia Clínico das 5 Feridas Emocionais</span>
                 </p>
                 <p className="text-xs sm:text-sm text-[#F7F1E7]/75">
-                  Suporte: <span className="text-[#C5A36B]">{SUPPORT_CONTACT}</span>
+                  Por Augusto Mendes · Suporte:{' '}
+                  <a
+                    href={`mailto:${SUPPORT_CONTACT}`}
+                    className="text-[#C5A36B] hover:underline underline-offset-4"
+                  >
+                    {SUPPORT_CONTACT}
+                  </a>
                 </p>
               </div>
 
               <div className="flex items-center gap-6 text-xs sm:text-sm">
-                <button
-                  type="button"
-                  onClick={() => setLegalDoc('privacidade')}
+                <a
+                  href="/politica-de-privacidade"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigateTo('/politica-de-privacidade');
+                  }}
                   className="text-[#F7F1E7]/80 hover:text-[#FFFFFF] hover:underline underline-offset-4 transition-colors duration-150"
                 >
                   Política de privacidade
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLegalDoc('termos')}
+                </a>
+                <a
+                  href="/termos-de-uso"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigateTo('/termos-de-uso');
+                  }}
                   className="text-[#F7F1E7]/80 hover:text-[#FFFFFF] hover:underline underline-offset-4 transition-colors duration-150"
                 >
                   Termos de uso
-                </button>
+                </a>
               </div>
             </div>
 
             <div className="pt-5 border-t border-[#C5A36B]/15 text-xs text-[#F7F1E7]/60">
-              © 2026 Guia Clínico das 5 Feridas Emocionais. Todos os direitos reservados.
+              © 2026 Guia Clínico das 5 Feridas Emocionais · Augusto Mendes. Todos os direitos
+              reservados.
             </div>
           </div>
         </footer>
 
-        <LegalModal activeDoc={legalDoc} onClose={() => setLegalDoc(null)} />
         <FlashOfferModal selectedPlan={flashPlan} onClose={closeFlashModal} />
       </div>
     </MotionConfig>

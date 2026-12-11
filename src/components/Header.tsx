@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandMark } from './BrandMark';
 
 export function Header() {
   return (
@@ -8,9 +9,10 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
         <a
           href="#hero"
-          className="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#35151C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#35151C]"
+          className="inline-flex items-center gap-2.5 font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#35151C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#35151C]"
         >
-          Guia Clínico
+          <BrandMark className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+          <span>Guia Clínico</span>
         </a>
 
         <nav

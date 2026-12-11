@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CHECKOUT_PREMIUM, PREMIUM_MATERIALS } from '../config/product';
+import { trackInitiateCheckout } from '../utils/pixel';
 import { PremiumBookMockup } from './ProductMockups';
 
 export function PremiumCollectionSection() {
@@ -53,6 +54,9 @@ export function PremiumCollectionSection() {
             href={CHECKOUT_PREMIUM}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackInitiateCheckout('Pacote Premium - Guia Clínico das 5 Feridas Emocionais', 37.9)
+            }
             className="min-h-[52px] px-8 py-3.5 inline-flex items-center justify-center gap-2 text-base font-semibold tracking-wide text-[#FFFFFF] bg-[#35151C] hover:bg-[#672A32] rounded-md shadow-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
           >
             <span>QUERO O PACOTE PREMIUM</span>

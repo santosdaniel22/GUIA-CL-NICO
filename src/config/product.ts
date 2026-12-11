@@ -2,9 +2,15 @@
  * URLs de checkout independentes para os três planos (compatíveis com Cakto).
  * Substitua pelos links reais antes de publicar.
  */
-export const CHECKOUT_BASICO = 'https://pay.seucheckout.com/plano-basico';
-export const CHECKOUT_COMPLETO = 'https://pay.seucheckout.com/plano-completo';
-export const CHECKOUT_PREMIUM = 'https://pay.cakto.com.br/SEU-LINK-CHECKOUT-PREMIUM';
+export const CHECKOUT_BASICO = 'https://pay.cakto.com.br/mjv7knz_1437705';
+export const CHECKOUT_COMPLETO = 'https://pay.cakto.com.br/3569f3t';
+export const CHECKOUT_PREMIUM = 'https://pay.cakto.com.br/pjskrhv';
+
+/**
+ * URLs da oferta relâmpago do Pacote Premium (34% OFF ao escolher o Básico / 13% OFF ao escolher o Completo).
+ */
+export const CHECKOUT_PREMIUM_RELAMPAGO_BASICO = 'https://pay.cakto.com.br/y5r2jdp';
+export const CHECKOUT_PREMIUM_RELAMPAGO_COMPLETO = 'https://pay.cakto.com.br/4vg6wmp';
 
 /**
  * Preço configurável dos planos.
@@ -16,6 +22,11 @@ export const COMPLETO_OLD_PRICE_DISPLAY = 'R$ 97,90';
 export const COMPLETO_PRICE_DISPLAY = 'R$ 27,90';
 export const PREMIUM_OLD_PRICE_DISPLAY = 'R$ 147,90';
 export const PREMIUM_PRICE_DISPLAY = 'R$ 37,90';
+
+export const PREMIUM_RELAMPAGO_BASICO_PRICE = 24.9;
+export const PREMIUM_RELAMPAGO_BASICO_DISPLAY = 'R$ 24,90';
+export const PREMIUM_RELAMPAGO_COMPLETO_PRICE = 32.9;
+export const PREMIUM_RELAMPAGO_COMPLETO_DISPLAY = 'R$ 32,90';
 
 /**
  * Canal de suporte exibido no rodapé (substitua pelo contato oficial).

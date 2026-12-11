@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -13,8 +13,6 @@ import {
   BASICO_OLD_PRICE_DISPLAY,
   BASICO_PRICE_DISPLAY,
   BONUS_ITEMS,
-  CHECKOUT_BASICO,
-  CHECKOUT_COMPLETO,
   CHECKOUT_PREMIUM,
   COMPLETO_OLD_PRICE_DISPLAY,
   COMPLETO_PRICE_DISPLAY,
@@ -26,12 +24,15 @@ import {
   WoundIconKey,
 } from './config/product';
 import { Header } from './components/Header';
+import { BrandMark } from './components/BrandMark';
 import { BonusMockup, HeroBookMockup } from './components/ProductMockups';
 import { OfferSection } from './components/OfferSection';
 import { PremiumCollectionSection } from './components/PremiumCollectionSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { FaqSection } from './components/FaqSection';
 import { LegalDocType, LegalModal } from './components/LegalModal';
+import { FlashOfferModal, FlashOriginPlan } from './components/FlashOfferModal';
+import { trackInitiateCheckout } from './utils/pixel';
 
 /* ALTERADO: Benefícios diretos destacando as 5 jornadas e 27 passos cada */
 const HERO_BENEFITS = [
@@ -67,6 +68,8 @@ function WoundIcon({ id, color }: { id: WoundIconKey; color: string }) {
 
 export default function App() {
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+  const [flashPlan, setFlashPlan] = useState<FlashOriginPlan>(null);
+  const closeFlashModal = useCallback(() => setFlashPlan(null), []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -396,7 +399,7 @@ export default function App() {
           </section>
 
           {/* 7. SEÇÃO DE PLANOS — TRÊS OPÇÕES DE COMPRA */}
-          <OfferSection />
+          <OfferSection onSelectPlan={setFlashPlan} />
 
           {/* 8. APRESENTAÇÃO VISUAL DOS MOCKUPS PREMIUM */}
           <PremiumCollectionSection />
@@ -451,14 +454,13 @@ export default function App() {
                     </p>
                   </div>
                   <div className="space-y-2.5">
-                    <a
-                      href={CHECKOUT_BASICO}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full min-h-[48px] px-4 py-3 inline-flex items-center justify-center text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+                    <button
+                      type="button"
+                      onClick={() => setFlashPlan('basico')}
+                      className="w-full min-h-[48px] px-4 py-3 inline-flex items-center justify-center text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-md transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
                     >
                       QUERO O BÁSICO
-                    </a>
+                    </button>
                     <p className="text-center text-xs text-[#524848]">
                       Acesso imediato · Economize R$ 50,00
                     </p>
@@ -488,14 +490,13 @@ export default function App() {
                     </p>
                   </div>
                   <div className="space-y-2.5">
-                    <a
-                      href={CHECKOUT_COMPLETO}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full min-h-[48px] px-4 py-3 inline-flex items-center justify-center text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+                    <button
+                      type="button"
+                      onClick={() => setFlashPlan('completo')}
+                      className="w-full min-h-[48px] px-4 py-3 inline-flex items-center justify-center text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-md transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
                     >
                       QUERO O COMPLETO
-                    </a>
+                    </button>
                     <p className="text-center text-xs text-[#524848]">
                       Acesso imediato · Economize R$ 70,00
                     </p>
@@ -529,6 +530,12 @@ export default function App() {
                       href={CHECKOUT_PREMIUM}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackInitiateCheckout(
+                          'Pacote Premium - Guia Clínico das 5 Feridas Emocionais',
+                          37.9,
+                        )
+                      }
                       className="w-full min-h-[50px] px-4 py-3 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#C5A36B] hover:bg-[#D4B682] rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36B]"
                     >
                       <span>QUERO O PREMIUM</span>
@@ -553,8 +560,9 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-1">
-                <p className="font-editorial text-lg font-semibold text-[#FFFFFF]">
-                  Guia Clínico das 5 Feridas Emocionais
+                <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[#FFFFFF]">
+                  <BrandMark variant="dark" className="w-6 h-6 shrink-0" />
+                  <span>Guia Clínico das 5 Feridas Emocionais</span>
                 </p>
                 <p className="text-xs sm:text-sm text-[#F7F1E7]/75">
                   Suporte: <span className="text-[#C5A36B]">{SUPPORT_CONTACT}</span>
@@ -586,6 +594,7 @@ export default function App() {
         </footer>
 
         <LegalModal activeDoc={legalDoc} onClose={() => setLegalDoc(null)} />
+        <FlashOfferModal selectedPlan={flashPlan} onClose={closeFlashModal} />
       </div>
     </MotionConfig>
   );

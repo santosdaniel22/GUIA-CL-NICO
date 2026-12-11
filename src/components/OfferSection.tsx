@@ -5,8 +5,6 @@ import {
   BASIC_PLAN_INCLUDE_ITEMS,
   BASICO_OLD_PRICE_DISPLAY,
   BASICO_PRICE_DISPLAY,
-  CHECKOUT_BASICO,
-  CHECKOUT_COMPLETO,
   CHECKOUT_PREMIUM,
   COMPLETO_OLD_PRICE_DISPLAY,
   COMPLETO_PRICE_DISPLAY,
@@ -15,9 +13,14 @@ import {
   PREMIUM_OLD_PRICE_DISPLAY,
   PREMIUM_PRICE_DISPLAY,
 } from '../config/product';
+import { trackInitiateCheckout } from '../utils/pixel';
 import { ExtraVolumeMockup, PremiumBookMockup } from './ProductMockups';
 
-export function OfferSection() {
+interface OfferSectionProps {
+  onSelectPlan: (plan: 'basico' | 'completo') => void;
+}
+
+export function OfferSection({ onSelectPlan }: OfferSectionProps) {
   // ALTERADO: Espaçamento múltiplo de 8px (py-24 sm:py-32), bordas rounded-md e hover sutil nos cards
   return (
     <section
@@ -112,15 +115,14 @@ export function OfferSection() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#35151C]/10 space-y-2.5">
-              <a
-                href={CHECKOUT_BASICO}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+              <button
+                type="button"
+                onClick={() => onSelectPlan('basico')}
+                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#F7F1E7] hover:bg-[#EDE2D0] border border-[#35151C]/25 rounded-md transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
               >
                 <span>QUERO O PLANO BÁSICO</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
-              </a>
+              </button>
               <p className="text-center text-xs text-[#524848]">Acesso imediato · Pagamento único</p>
             </div>
           </article>
@@ -210,15 +212,14 @@ export function OfferSection() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#35151C]/10 space-y-2.5">
-              <a
-                href={CHECKOUT_COMPLETO}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
+              <button
+                type="button"
+                onClick={() => onSelectPlan('completo')}
+                className="w-full min-h-[50px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#FFFFFF] bg-[#672A32] hover:bg-[#35151C] rounded-md transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
               >
                 <span>QUERO O PLANO COMPLETO</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
-              </a>
+              </button>
               <p className="text-center text-xs text-[#524848]">Acesso imediato · Pagamento único</p>
             </div>
           </article>
@@ -353,6 +354,12 @@ export function OfferSection() {
                 href={CHECKOUT_PREMIUM}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackInitiateCheckout(
+                    'Pacote Premium - Guia Clínico das 5 Feridas Emocionais',
+                    37.9,
+                  )
+                }
                 className="w-full min-h-[54px] px-5 py-4 inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-[#35151C] bg-[#C5A36B] hover:bg-[#D4B682] rounded-md shadow-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36B]"
               >
                 <span>QUERO O PACOTE PREMIUM</span>

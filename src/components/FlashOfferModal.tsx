@@ -28,7 +28,6 @@ const FLASH_DURATION_SECONDS = 5 * 60;
 
 export function FlashOfferModal({ selectedPlan, onClose }: FlashOfferModalProps) {
   const [secondsLeft, setSecondsLeft] = useState(FLASH_DURATION_SECONDS);
-  const closeTimeoutRef = useRef<number | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -48,21 +47,8 @@ export function FlashOfferModal({ selectedPlan, onClose }: FlashOfferModalProps)
     return () => {
       window.clearInterval(interval);
       window.removeEventListener('keydown', handleKeyDown);
-      if (closeTimeoutRef.current !== null) {
-        window.clearTimeout(closeTimeoutRef.current);
-        closeTimeoutRef.current = null;
-      }
     };
   }, [selectedPlan]);
-
-  const scheduleCloseAfterNavigation = () => {
-    if (closeTimeoutRef.current !== null) {
-      window.clearTimeout(closeTimeoutRef.current);
-    }
-    closeTimeoutRef.current = window.setTimeout(() => {
-      onCloseRef.current();
-    }, 450);
-  };
 
   if (!selectedPlan) return null;
 
@@ -198,13 +184,12 @@ export function FlashOfferModal({ selectedPlan, onClose }: FlashOfferModalProps)
               href={flashCheckoutUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => {
+              onClick={() =>
                 trackInitiateCheckout(
                   `Pacote Premium (Oferta Relâmpago ${discountPercent}% OFF - via ${originalPlanLabel})`,
                   flashPriceValue,
-                );
-                scheduleCloseAfterNavigation();
-              }}
+                )
+              }
               className="w-full min-h-[54px] px-5 py-3.5 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold tracking-wide text-[#35151C] bg-[#C5A36B] hover:bg-[#D4B682] rounded-md shadow-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35151C]"
             >
               <span>
@@ -217,13 +202,12 @@ export function FlashOfferModal({ selectedPlan, onClose }: FlashOfferModalProps)
               href={originalCheckoutUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => {
+              onClick={() =>
                 trackInitiateCheckout(
                   `${originalPlanLabel} - Guia Clínico das 5 Feridas Emocionais`,
                   originalPlanPriceValue,
-                );
-                scheduleCloseAfterNavigation();
-              }}
+                )
+              }
               className="w-full min-h-[44px] px-4 py-2.5 inline-flex items-center justify-center text-center text-xs sm:text-sm font-medium text-[#524848] hover:text-[#35151C] hover:underline underline-offset-4 rounded-md transition-colors duration-200"
             >
               Não, obrigado. Quero seguir apenas com o {originalPlanLabel} ({originalPlanPriceDisplay})
